@@ -1,0 +1,9 @@
+Family,Target,Selected_Method,Enabled,Val_Baseline_MAE,Val_Method_MAE,Val_Abs_Improvement,Val_Rel_Improvement
+Alpha,Rm,residual,True,65.182,60.4262,4.7558,0.073
+Alpha,A,bias_only_residual,True,3.1376,2.8826,0.255,0.0813
+AlphaBeta,Rm,baseline,False,99.0096,99.0096,0.0,0.0
+AlphaBeta,A,baseline,False,4.4672,4.4672,0.0,0.0
+NearBeta,Rm,linear_ridge_residual,True,71.7894,68.0374,3.752,0.0523
+NearBeta,A,baseline,False,6.3896,6.3896,0.0,0.0
+HighOxygen,Rm,baseline,False,111.6746,111.6746,0.0,0.0
+HighOxygen,A,linear_ridge_residual,True,7.0723,6.5789,0.4934,0.0698

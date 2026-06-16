@@ -1,0 +1,242 @@
+{
+  "Alpha": {
+    "Rm": {
+      "method": "residual",
+      "calibration": {
+        "type": "none"
+      },
+      "residual": {
+        "enabled": true,
+        "model_path": "alpha/rm_residual_xgb.json",
+        "gamma": 1.0,
+        "residual_mean": -8.196614265441895,
+        "residual_std": 47.19374084472656,
+        "clip_low": -75.20499420166016,
+        "clip_high": 57.798004150390625
+      },
+      "val": {
+        "baseline_mae": 65.182,
+        "method_mae": 60.4262,
+        "absolute_improvement": 4.7558,
+        "relative_improvement": 0.073
+      },
+      "enabled": false,
+      "stability": {
+        "win_rate": 0.7143,
+        "win_count": 5,
+        "total_seeds": 7,
+        "mean_abs_improvement": 1.5798,
+        "mean_rel_improvement": 0.0406,
+        "stable": false,
+        "val_gated": true
+      },
+      "reason": "multiseed_stability_failed"
+    },
+    "A": {
+      "method": "bias_only_residual",
+      "calibration": {
+        "type": "bias_only",
+        "bias": -0.08206673711538315
+      },
+      "residual": {
+        "enabled": true,
+        "model_path": "alpha/a_residual_xgb.json",
+        "gamma": 1.0,
+        "residual_mean": -0.08206673711538315,
+        "residual_std": 1.6730577945709229,
+        "clip_low": -3.262539863586426,
+        "clip_high": 2.2170000076293945
+      },
+      "val": {
+        "baseline_mae": 3.1376,
+        "method_mae": 2.8826,
+        "absolute_improvement": 0.255,
+        "relative_improvement": 0.0813
+      },
+      "enabled": true,
+      "stability": {
+        "win_rate": 0.7143,
+        "win_count": 5,
+        "total_seeds": 7,
+        "mean_abs_improvement": 0.1142,
+        "mean_rel_improvement": 0.1062,
+        "stable": true,
+        "val_gated": true
+      }
+    }
+  },
+  "AlphaBeta": {
+    "Rm": {
+      "method": "baseline",
+      "calibration": {
+        "type": "none"
+      },
+      "residual": {
+        "enabled": false
+      },
+      "val": {
+        "baseline_mae": 99.0096,
+        "method_mae": 99.0096,
+        "absolute_improvement": 0.0,
+        "relative_improvement": 0.0
+      },
+      "enabled": false,
+      "stability": {
+        "win_rate": 0.4286,
+        "win_count": 3,
+        "total_seeds": 7,
+        "mean_abs_improvement": 2.0544,
+        "mean_rel_improvement": 0.0458,
+        "stable": false,
+        "val_gated": false
+      }
+    },
+    "A": {
+      "method": "baseline",
+      "calibration": {
+        "type": "none"
+      },
+      "residual": {
+        "enabled": false
+      },
+      "val": {
+        "baseline_mae": 4.4672,
+        "method_mae": 4.4672,
+        "absolute_improvement": 0.0,
+        "relative_improvement": 0.0
+      },
+      "enabled": false,
+      "stability": {
+        "win_rate": 0.7143,
+        "win_count": 5,
+        "total_seeds": 7,
+        "mean_abs_improvement": 0.1083,
+        "mean_rel_improvement": 0.0492,
+        "stable": true,
+        "val_gated": false
+      }
+    }
+  },
+  "NearBeta": {
+    "Rm": {
+      "method": "linear_ridge_residual",
+      "calibration": {
+        "type": "linear_ridge",
+        "a": 1.0646419525146484,
+        "b": -72.9569091796875
+      },
+      "residual": {
+        "enabled": true,
+        "model_path": "nearbeta/rm_residual_xgb.json",
+        "gamma": 1.0,
+        "residual_mean": 1.0221792459487915,
+        "residual_std": 40.55101776123047,
+        "clip_low": -59.73099899291992,
+        "clip_high": 65.98052978515625
+      },
+      "val": {
+        "baseline_mae": 71.7894,
+        "method_mae": 68.0374,
+        "absolute_improvement": 3.752,
+        "relative_improvement": 0.0523
+      },
+      "enabled": false,
+      "stability": {
+        "win_rate": 0.1429,
+        "win_count": 1,
+        "total_seeds": 7,
+        "mean_abs_improvement": -0.8934,
+        "mean_rel_improvement": -0.0259,
+        "stable": false,
+        "val_gated": true
+      },
+      "reason": "multiseed_stability_failed"
+    },
+    "A": {
+      "method": "baseline",
+      "calibration": {
+        "type": "none"
+      },
+      "residual": {
+        "enabled": false
+      },
+      "val": {
+        "baseline_mae": 6.3896,
+        "method_mae": 6.3896,
+        "absolute_improvement": 0.0,
+        "relative_improvement": 0.0
+      },
+      "enabled": false,
+      "stability": {
+        "win_rate": 0.7143,
+        "win_count": 5,
+        "total_seeds": 7,
+        "mean_abs_improvement": 0.1405,
+        "mean_rel_improvement": 0.0572,
+        "stable": true,
+        "val_gated": false
+      }
+    }
+  },
+  "HighOxygen": {
+    "Rm": {
+      "method": "baseline",
+      "calibration": {
+        "type": "none"
+      },
+      "residual": {
+        "enabled": false
+      },
+      "val": {
+        "baseline_mae": 111.6746,
+        "method_mae": 111.6746,
+        "absolute_improvement": 0.0,
+        "relative_improvement": 0.0
+      },
+      "enabled": false,
+      "stability": {
+        "win_rate": 0.1429,
+        "win_count": 1,
+        "total_seeds": 7,
+        "mean_abs_improvement": -0.4663,
+        "mean_rel_improvement": -0.0199,
+        "stable": false,
+        "val_gated": false
+      }
+    },
+    "A": {
+      "method": "linear_ridge_residual",
+      "calibration": {
+        "type": "linear_ridge",
+        "a": 1.140998125076294,
+        "b": -2.618215560913086
+      },
+      "residual": {
+        "enabled": true,
+        "model_path": "highoxygen/a_residual_xgb.json",
+        "gamma": 1.0,
+        "residual_mean": 0.285940557718277,
+        "residual_std": 3.347011089324951,
+        "clip_low": -4.880000114440918,
+        "clip_high": 7.049999237060547
+      },
+      "val": {
+        "baseline_mae": 7.0723,
+        "method_mae": 6.5789,
+        "absolute_improvement": 0.4934,
+        "relative_improvement": 0.0698
+      },
+      "enabled": false,
+      "stability": {
+        "win_rate": 0.5714,
+        "win_count": 4,
+        "total_seeds": 7,
+        "mean_abs_improvement": 0.0827,
+        "mean_rel_improvement": 0.0386,
+        "stable": false,
+        "val_gated": true
+      },
+      "reason": "multiseed_stability_failed"
+    }
+  }
+}

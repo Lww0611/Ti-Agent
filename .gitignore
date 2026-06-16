@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# System
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.vscode/
+.idea/
+.cursor/
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*_tmp.csv
+*_temp.csv
+*_backup.csv
+*_old.csv
+
+# Environment (secrets — use .env.example)
+.env
+.env.local
+.env.*.local
+
+# Node / Frontend build
+frontend/node_modules/
+frontend/dist/
+
+# HuggingFace cache
+.hf_hub_cache/
+
+# Local secrets in agent package
+titanium-agent/.env
+
+# Archive is tracked intentionally (staged duplicates); do not ignore archive/

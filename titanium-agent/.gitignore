@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Models (large binaries — place files locally, do not commit)
+models/*.pkl
+models/*.pt
+models/bert/
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# 根目录 .gitignore 覆盖全仓库；本文件保留 agent 包特有规则

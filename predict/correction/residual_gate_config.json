@@ -1,0 +1,58 @@
+{
+  "Alpha": {
+    "Rm": {
+      "enabled": true,
+      "reason": "val_mae_improved",
+      "val_mae_baseline": 64.801,
+      "val_mae_corrected": 59.429
+    },
+    "A": {
+      "enabled": true,
+      "reason": "val_mae_improved",
+      "val_mae_baseline": 3.1496,
+      "val_mae_corrected": 2.8365
+    }
+  },
+  "AlphaBeta": {
+    "Rm": {
+      "enabled": false,
+      "reason": "no_val_improvement",
+      "val_mae_baseline": 99.3903,
+      "val_mae_corrected": 99.5384
+    },
+    "A": {
+      "enabled": true,
+      "reason": "val_mae_improved",
+      "val_mae_baseline": 4.5491,
+      "val_mae_corrected": 4.4805
+    }
+  },
+  "NearBeta": {
+    "Rm": {
+      "enabled": true,
+      "reason": "val_mae_improved",
+      "val_mae_baseline": 70.5794,
+      "val_mae_corrected": 68.3881
+    },
+    "A": {
+      "enabled": true,
+      "reason": "val_mae_improved",
+      "val_mae_baseline": 6.3831,
+      "val_mae_corrected": 6.2974
+    }
+  },
+  "HighOxygen": {
+    "Rm": {
+      "enabled": false,
+      "reason": "no_val_improvement",
+      "val_mae_baseline": 112.03,
+      "val_mae_corrected": 114.2248
+    },
+    "A": {
+      "enabled": true,
+      "reason": "val_mae_improved",
+      "val_mae_baseline": 6.8269,
+      "val_mae_corrected": 6.7831
+    }
+  }
+}

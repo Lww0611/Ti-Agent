@@ -1,0 +1,581 @@
+# Titanium-Agent V2 Development Roadmap
+
+## Project Overview
+
+Titanium-Agent 是一个面向钛合金智能设计的 Agent 系统，融合：
+
+* Large Language Model (LLM)
+* Materials Knowledge
+* Machine Learning Models
+* Inverse Design Algorithms
+
+当前系统已经实现：
+
+* Agent 对话
+* 性能预测
+* 逆向设计
+* 数据库查询
+* 实验方案生成
+
+技术栈：
+
+Frontend:
+
+* Vue3
+* Element Plus
+* ECharts
+
+Backend:
+
+* FastAPI
+* SQLAlchemy
+* MySQL
+
+LLM:
+
+* Qwen
+* Function Calling
+
+Prediction Model:
+
+* BERT + XGBoost
+
+Inverse Design:
+
+* CVAE
+
+---
+
+# Current Limitation
+
+当前 Agent 本质上仍然是：
+
+User
+→ LLM
+→ Tool Selection
+→ Tool Execution
+
+Agent 仅承担：
+
+* Intent Classification
+* Tool Routing
+
+并未参与：
+
+* 材料识别
+* 模型选择
+* 推理决策
+* 专家模型融合
+
+因此当前系统更接近：
+
+LLM + Function Calling
+
+而不是：
+
+Materials Agent
+
+---
+
+# Titanium-Agent V2 Goal
+
+核心目标：
+
+让 Agent 从 Tool Router 升级为 Model Router。
+
+即：
+
+User
+↓
+Agent
+↓
+Material Analysis
+↓
+Model Routing
+↓
+Expert Model
+↓
+Prediction
+
+---
+
+# Research Direction
+
+Agent-Driven Material Model Routing Framework
+
+核心思想：
+
+不同钛合金体系训练不同专家模型。
+
+Agent负责：
+
+1. 材料体系识别
+2. 模型动态选择
+3. 多模型融合
+4. 结果解释
+
+---
+
+# Phase 1 Dataset Reconstruction
+
+## Objective
+
+构建统一钛合金数据仓库。
+
+---
+
+## Input Datasets
+
+当前已有：
+
+* newdata3.csv
+* data6.csv
+* data5.csv
+* ti-data.xlsx
+
+总样本量约：
+
+1200+
+
+---
+
+## Output Dataset
+
+master_dataset.csv
+
+统一字段：
+
+Composition Features
+
+Ti
+Al
+V
+Mo
+Nb
+Ta
+Cr
+Fe
+Mn
+Ni
+Co
+W
+Zr
+Sn
+Si
+Cu
+O
+N
+C
+
+Process
+
+Rm
+
+A
+
+Moeq
+
+Family
+
+---
+
+## Moeq Calculation
+
+Moeq =
+Mo
+
+* 0.67V
+* 0.44W
+* 0.28Nb
+* 0.22Ta
+* 1.6Cr
+* 1.25Ni
+* 1.7Mn
+* 1.7Co
+* 2.5Fe
+
+---
+
+## Family Classification
+
+HighOxygen:
+
+Ti > 95
+and Al < 1
+and V < 1
+and Mo < 1
+
+↓
+
+HighOxygen
+
+---
+
+Alpha:
+
+Moeq < 2
+
+---
+
+AlphaBeta:
+
+2 ≤ Moeq < 10
+
+---
+
+NearBeta:
+
+10 ≤ Moeq < 20
+
+---
+
+Beta:
+
+Moeq ≥ 20
+
+---
+
+# Phase 2 Baseline Model
+
+## Objective
+
+建立统一预测模型作为对照组。
+
+---
+
+Training Data
+
+master_dataset
+
+---
+
+Model
+
+Current:
+
+SentenceTransformer
++
+Composition Features
++
+XGBoost
+
+---
+
+Outputs
+
+Rm
+
+A
+
+---
+
+Metrics
+
+R²
+
+MAE
+
+RMSE
+
+---
+
+Output
+
+baseline_model.pkl
+
+---
+
+# Phase 3 Expert Models
+
+## Objective
+
+验证专家模型是否优于统一模型。
+
+---
+
+Alpha Expert
+
+Training Data:
+
+Family == Alpha
+
+---
+
+AlphaBeta Expert
+
+Training Data:
+
+Family == AlphaBeta
+
+---
+
+NearBeta Expert
+
+Training Data:
+
+Family == NearBeta
+
+---
+
+Beta Expert
+
+Training Data:
+
+Family == Beta
+
+---
+
+HighOxygen Expert
+
+Training Data:
+
+Family == HighOxygen
+
+---
+
+Outputs
+
+alpha_model.pkl
+
+alphabeta_model.pkl
+
+nearbeta_model.pkl
+
+beta_model.pkl
+
+highoxygen_model.pkl
+
+---
+
+# Phase 4 Expert Model Evaluation
+
+## Objective
+
+证明：
+
+Expert Model > Unified Model
+
+---
+
+Experiments
+
+Compare:
+
+Unified Model
+
+vs
+
+Expert Model
+
+on corresponding family test sets.
+
+---
+
+Metrics
+
+R²
+
+MAE
+
+RMSE
+
+---
+
+Expected Result
+
+Alpha Expert > Baseline
+
+AlphaBeta Expert > Baseline
+
+NearBeta Expert > Baseline
+
+Beta Expert > Baseline
+
+HighOxygen Expert > Baseline
+
+---
+
+# Phase 5 Agent Material Router
+
+## Objective
+
+让 Agent 自动选择模型。
+
+---
+
+Input
+
+User Query
+
+Example:
+
+Predict TC4 after solution treatment at 950°C.
+
+---
+
+Reasoning
+
+TC4
+
+↓
+
+AlphaBeta Alloy
+
+↓
+
+AlphaBeta Expert
+
+↓
+
+Prediction
+
+---
+
+Output
+
+Selected Model
+
+Prediction Result
+
+Reasoning Process
+
+---
+
+# Phase 6 Ensemble Routing
+
+## Objective
+
+实现材料领域 MoE。
+
+---
+
+Example
+
+TC4
+
+↓
+
+AlphaBeta Expert 0.8
+
+NearBeta Expert 0.2
+
+↓
+
+Weighted Prediction
+
+↓
+
+Final Result
+
+---
+
+Framework
+
+Agent Router
+
+↓
+
+Experts
+
+↓
+
+Aggregation
+
+↓
+
+Prediction
+
+---
+
+# Future Extensions
+
+## Knowledge-Augmented Agent
+
+RAG Sources:
+
+* ASM Handbook
+* Materials Project
+* MatWeb
+* Titanium Alloy Literature
+
+---
+
+## Multi-Agent
+
+Planner Agent
+
+Materials Expert Agent
+
+Prediction Agent
+
+Design Agent
+
+Experiment Agent
+
+---
+
+# Immediate Tasks
+
+Priority 1
+
+完成四个数据集融合
+
+生成：
+
+master_dataset.csv
+
+---
+
+Priority 2
+
+计算 Moeq
+
+生成 Family 标签
+
+---
+
+Priority 3
+
+统计各体系样本数
+
+判断是否需要：
+
+NearBeta + Beta 合并
+
+---
+
+Priority 4
+
+训练 Baseline
+
+---
+
+Priority 5
+
+训练 Expert Models
+
+---
+
+Priority 6
+
+构建 Agent Router
+
+---
+
+# Final Research Goal
+
+Titanium-Agent V2
+
+Agent
+↓
+Material Analysis
+↓
+Model Routing
+↓
+Expert Prediction
+↓
+Inverse Design
+↓
+Experiment Recommendation
+
+实现 Agent 从 Tool Caller 向 Material Decision Maker 的升级。

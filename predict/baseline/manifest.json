@@ -1,0 +1,90 @@
+{
+  "version": 2,
+  "model_type": "baseline",
+  "sentence_model_start": "all-MiniLM-L6-v2",
+  "numeric_columns": [
+    "Ti",
+    "Al",
+    "V",
+    "Mo",
+    "Nb",
+    "Ta",
+    "Cr",
+    "Fe",
+    "Mn",
+    "Ni",
+    "Co",
+    "W",
+    "Zr",
+    "Sn",
+    "Si",
+    "Cu",
+    "O",
+    "N",
+    "C"
+  ],
+  "embedding_dim": 384,
+  "feature_dim": 403,
+  "process_column": "Process",
+  "strength_column": "Rm",
+  "elongation_column": "A",
+  "n_samples": 983,
+  "finetune_epochs": 2,
+  "xgb": {
+    "n_rounds": 200,
+    "early_stopping": 30,
+    "params": {
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "max_depth": 6,
+      "eta": 0.05,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "seed": 42,
+      "nthread": 1
+    }
+  },
+  "metrics": {
+    "train": {
+      "strength": {
+        "r2": 0.9812762141227722,
+        "mae": 28.288776397705078,
+        "rmse": 40.40788285805522
+      },
+      "elongation": {
+        "r2": 0.9444515705108643,
+        "mae": 1.7213189601898193,
+        "rmse": 2.313697504883472
+      }
+    },
+    "val": {
+      "strength": {
+        "r2": 0.7723504304885864,
+        "mae": 87.52828216552734,
+        "rmse": 130.81265677248132
+      },
+      "elongation": {
+        "r2": 0.31051260232925415,
+        "mae": 5.35549783706665,
+        "rmse": 8.68529279374541
+      }
+    },
+    "test": {
+      "strength": {
+        "r2": 0.7062437534332275,
+        "mae": 107.06938171386719,
+        "rmse": 171.28519825316198
+      },
+      "elongation": {
+        "r2": 0.45809799432754517,
+        "mae": 4.7494072914123535,
+        "rmse": 7.771391847667958
+      }
+    }
+  },
+  "split": {
+    "val_size": 0.1,
+    "test_size": 0.1,
+    "random_state": 42
+  }
+}

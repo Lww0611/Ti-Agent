@@ -1,0 +1,130 @@
+{
+  "version": 2,
+  "model_type": "expert-highoxygen",
+  "sentence_model_start": "all-MiniLM-L6-v2",
+  "numeric_columns": [
+    "Ti",
+    "Al",
+    "V",
+    "Mo",
+    "Nb",
+    "Ta",
+    "Cr",
+    "Fe",
+    "Mn",
+    "Ni",
+    "Co",
+    "W",
+    "Zr",
+    "Sn",
+    "Si",
+    "Cu",
+    "O",
+    "N",
+    "C"
+  ],
+  "embedding_dim": 384,
+  "feature_dim": 403,
+  "process_column": "Process",
+  "strength_column": "Rm",
+  "elongation_column": "A",
+  "n_samples": 129,
+  "finetune_epochs": 0,
+  "xgb": {
+    "strength": {
+      "n_rounds": 100,
+      "early_stopping": 15,
+      "params": {
+        "objective": "reg:squarederror",
+        "eval_metric": "rmse",
+        "max_depth": 3,
+        "eta": 0.05,
+        "subsample": 0.75,
+        "colsample_bytree": 0.5,
+        "reg_alpha": 0.5,
+        "reg_lambda": 3.0,
+        "min_child_weight": 8.0,
+        "gamma": 0.1,
+        "seed": 42,
+        "nthread": 1
+      }
+    },
+    "elongation": {
+      "n_rounds": 80,
+      "early_stopping": 12,
+      "params": {
+        "objective": "reg:squarederror",
+        "eval_metric": "rmse",
+        "max_depth": 2,
+        "eta": 0.03,
+        "subsample": 0.7,
+        "colsample_bytree": 0.4,
+        "reg_alpha": 1.0,
+        "reg_lambda": 6.0,
+        "min_child_weight": 12.0,
+        "gamma": 0.2,
+        "seed": 42,
+        "nthread": 1
+      }
+    },
+    "n_rounds": 100,
+    "early_stopping": 15,
+    "params": {
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "max_depth": 3,
+      "eta": 0.05,
+      "subsample": 0.75,
+      "colsample_bytree": 0.5,
+      "reg_alpha": 0.5,
+      "reg_lambda": 3.0,
+      "min_child_weight": 8.0,
+      "gamma": 0.1,
+      "seed": 42,
+      "nthread": 1
+    }
+  },
+  "metrics": {
+    "train": {
+      "strength": {
+        "r2": 0.8957513570785522,
+        "mae": 66.84632873535156,
+        "rmse": 106.07602944792711
+      },
+      "elongation": {
+        "r2": 0.5810117721557617,
+        "mae": 5.926357746124268,
+        "rmse": 7.685420553679158
+      }
+    },
+    "val": {
+      "strength": {
+        "r2": 0.9126046895980835,
+        "mae": 80.18134307861328,
+        "rmse": 105.95152469850304
+      },
+      "elongation": {
+        "r2": 0.5235226154327393,
+        "mae": 7.536315441131592,
+        "rmse": 9.638172598201116
+      }
+    },
+    "test": {
+      "strength": {
+        "r2": 0.5961432456970215,
+        "mae": 137.03846740722656,
+        "rmse": 185.42436547687038
+      },
+      "elongation": {
+        "r2": 0.25927430391311646,
+        "mae": 7.0516862869262695,
+        "rmse": 8.395759474916163
+      }
+    }
+  },
+  "split": {
+    "val_size": 0.1,
+    "test_size": 0.1,
+    "random_state": 42
+  }
+}

@@ -1,0 +1,21 @@
+# Python >= 3.11（见 .python-version）
+# 后端依赖（各阶段逐步启用）
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+sqlalchemy>=2.0.0
+pymysql>=1.1.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+httpx>=0.27.0
+python-dotenv>=1.0.0
+
+# 第四阶段：预测与设计（Phase4 预验证 2026-06-01）
+torch>=2.2,<3
+transformers>=4.45,<5
+sentence-transformers>=3,<4
+xgboost>=2,<3
+numpy>=1.26
+scikit-learn>=1.4
+joblib>=1.3
+pandas>=2.0
+openpyxl>=3.1

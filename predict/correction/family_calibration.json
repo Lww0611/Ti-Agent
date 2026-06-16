@@ -1,0 +1,74 @@
+{
+  "Alpha": {
+    "Rm": {
+      "a": 1.0409528017044067,
+      "b": -42.32666015625,
+      "enabled": true,
+      "reason": "val_mae_improved",
+      "val_mae_baseline": 64.801,
+      "val_mae_calibrated": 64.3209
+    },
+    "A": {
+      "a": 0.9633581042289734,
+      "b": -0.9161720275878906,
+      "enabled": true,
+      "reason": "val_mae_improved",
+      "val_mae_baseline": 3.1496,
+      "val_mae_calibrated": 3.0167
+    }
+  },
+  "AlphaBeta": {
+    "Rm": {
+      "a": 1.0,
+      "b": 0.0,
+      "enabled": false,
+      "reason": "no_val_improvement",
+      "val_mae_baseline": 99.3903,
+      "val_mae_calibrated": 101.8324
+    },
+    "A": {
+      "a": 1.0,
+      "b": 0.0,
+      "enabled": false,
+      "reason": "no_val_improvement",
+      "val_mae_baseline": 4.5491,
+      "val_mae_calibrated": 4.6997
+    }
+  },
+  "NearBeta": {
+    "Rm": {
+      "a": 1.0649793148040771,
+      "b": -77.7657470703125,
+      "enabled": true,
+      "reason": "val_mae_improved",
+      "val_mae_baseline": 70.5794,
+      "val_mae_calibrated": 69.1522
+    },
+    "A": {
+      "a": 1.0,
+      "b": 0.0,
+      "enabled": false,
+      "reason": "no_val_improvement",
+      "val_mae_baseline": 6.3831,
+      "val_mae_calibrated": 6.7561
+    }
+  },
+  "HighOxygen": {
+    "Rm": {
+      "a": 1.0,
+      "b": 0.0,
+      "enabled": false,
+      "reason": "no_val_improvement",
+      "val_mae_baseline": 112.03,
+      "val_mae_calibrated": 112.5496
+    },
+    "A": {
+      "a": 1.4065930843353271,
+      "b": -12.088613510131836,
+      "enabled": true,
+      "reason": "val_mae_improved",
+      "val_mae_baseline": 6.8269,
+      "val_mae_calibrated": 6.321
+    }
+  }
+}

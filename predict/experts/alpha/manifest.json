@@ -1,0 +1,130 @@
+{
+  "version": 2,
+  "model_type": "expert-alpha",
+  "sentence_model_start": "all-MiniLM-L6-v2",
+  "numeric_columns": [
+    "Ti",
+    "Al",
+    "V",
+    "Mo",
+    "Nb",
+    "Ta",
+    "Cr",
+    "Fe",
+    "Mn",
+    "Ni",
+    "Co",
+    "W",
+    "Zr",
+    "Sn",
+    "Si",
+    "Cu",
+    "O",
+    "N",
+    "C"
+  ],
+  "embedding_dim": 384,
+  "feature_dim": 403,
+  "process_column": "Process",
+  "strength_column": "Rm",
+  "elongation_column": "A",
+  "n_samples": 130,
+  "finetune_epochs": 0,
+  "xgb": {
+    "strength": {
+      "n_rounds": 100,
+      "early_stopping": 15,
+      "params": {
+        "objective": "reg:squarederror",
+        "eval_metric": "rmse",
+        "max_depth": 3,
+        "eta": 0.05,
+        "subsample": 0.75,
+        "colsample_bytree": 0.5,
+        "reg_alpha": 0.5,
+        "reg_lambda": 3.0,
+        "min_child_weight": 8.0,
+        "gamma": 0.1,
+        "seed": 42,
+        "nthread": 1
+      }
+    },
+    "elongation": {
+      "n_rounds": 80,
+      "early_stopping": 12,
+      "params": {
+        "objective": "reg:squarederror",
+        "eval_metric": "rmse",
+        "max_depth": 2,
+        "eta": 0.03,
+        "subsample": 0.7,
+        "colsample_bytree": 0.4,
+        "reg_alpha": 1.0,
+        "reg_lambda": 6.0,
+        "min_child_weight": 12.0,
+        "gamma": 0.2,
+        "seed": 42,
+        "nthread": 1
+      }
+    },
+    "n_rounds": 100,
+    "early_stopping": 15,
+    "params": {
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "max_depth": 3,
+      "eta": 0.05,
+      "subsample": 0.75,
+      "colsample_bytree": 0.5,
+      "reg_alpha": 0.5,
+      "reg_lambda": 3.0,
+      "min_child_weight": 8.0,
+      "gamma": 0.1,
+      "seed": 42,
+      "nthread": 1
+    }
+  },
+  "metrics": {
+    "train": {
+      "strength": {
+        "r2": 0.6509764194488525,
+        "mae": 46.408138275146484,
+        "rmse": 77.26230876351515
+      },
+      "elongation": {
+        "r2": 0.9086728096008301,
+        "mae": 1.79496169090271,
+        "rmse": 2.4492795897111135
+      }
+    },
+    "val": {
+      "strength": {
+        "r2": 0.7056910395622253,
+        "mae": 39.2917594909668,
+        "rmse": 48.94379050406956
+      },
+      "elongation": {
+        "r2": 0.849101185798645,
+        "mae": 2.4072070121765137,
+        "rmse": 2.919408563001597
+      }
+    },
+    "test": {
+      "strength": {
+        "r2": 0.6485417485237122,
+        "mae": 36.49759292602539,
+        "rmse": 43.14476732195487
+      },
+      "elongation": {
+        "r2": 0.8505309224128723,
+        "mae": 2.6464898586273193,
+        "rmse": 2.9676400770052878
+      }
+    }
+  },
+  "split": {
+    "val_size": 0.1,
+    "test_size": 0.1,
+    "random_state": 42
+  }
+}

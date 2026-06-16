@@ -1,0 +1,69 @@
+:root {
+  --app-bg: #f4f6f9;
+  --app-surface: #ffffff;
+  --app-sidebar: #0f1419;
+  --app-sidebar-text: #e8eaed;
+  --app-sidebar-muted: #9aa0a6;
+  --app-sidebar-active: rgba(99, 102, 241, 0.18);
+  --app-accent: #6366f1;
+  --app-accent-hover: #4f46e5;
+  --app-text: #1a1d21;
+  --app-text-secondary: #5f6368;
+  --app-border: #e8eaed;
+  --app-radius: 12px;
+  --app-radius-sm: 8px;
+  --app-shadow: 0 1px 3px rgba(15, 20, 25, 0.06), 0 4px 12px rgba(15, 20, 25, 0.04);
+  --app-shadow-lg: 0 8px 24px rgba(15, 20, 25, 0.08);
+  --chat-user-bg: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+  --chat-user-text: #fff;
+  --chat-assistant-bg: #ffffff;
+  --font-sans: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-sans);
+  color: var(--app-text);
+  background: var(--app-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Element Plus 轻量主题对齐 */
+.el-button--primary {
+  --el-button-bg-color: var(--app-accent);
+  --el-button-border-color: var(--app-accent);
+  --el-button-hover-bg-color: var(--app-accent-hover);
+  --el-button-hover-border-color: var(--app-accent-hover);
+}
+
+.el-card {
+  --el-card-border-radius: var(--app-radius);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow);
+}
+
+.page-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.page-card {
+  background: var(--app-surface);
+  border-radius: var(--app-radius);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow);
+  padding: 20px 24px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--app-text);
+}
